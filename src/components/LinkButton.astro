@@ -10,7 +10,7 @@ export interface Props {
 
 const {
   href,
-  className,
+  className = "",
   ariaLabel,
   title,
   disabled = false,
@@ -21,19 +21,12 @@ const {
 <a
   href={disabled ? "#" : href}
   tabindex={disabled ? "-1" : "0"}
-  class={`group inline-block ${className}`}
+  class={`group inline-flex items-center gap-1.5 text-skin-base hover:text-skin-accent ${className}`}
   aria-label={ariaLabel}
   title={title}
   aria-disabled={disabled}
   target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
 >
   <slot />
 </a>
-
-<style>
-  @reference "../styles/base.css";
-
-  a {
-    @apply hover:text-skin-accent;
-  }
-</style>

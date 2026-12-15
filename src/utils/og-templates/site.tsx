@@ -4,82 +4,75 @@ export default () => {
   return (
     <div
       style={{
-        background: "#fefbfb",
+        background: "#111524",
         width: "100%",
         height: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        padding: "48px",
       }}
     >
       <div
         style={{
-          position: "absolute",
-          top: "-1px",
-          right: "-1px",
-          border: "4px solid #000",
-          background: "#ecebeb",
-          opacity: "0.9",
-          borderRadius: "4px",
+          border: "2px solid #27304f",
+          borderTop: "6px solid #8c9eff",
+          background: "#181e33",
+          borderRadius: "20px",
           display: "flex",
-          justifyContent: "center",
-          margin: "2.5rem",
-          width: "88%",
-          height: "80%",
-        }}
-      />
-
-      <div
-        style={{
-          border: "4px solid #000",
-          background: "#fefbfb",
-          borderRadius: "4px",
-          display: "flex",
-          justifyContent: "center",
-          margin: "2rem",
-          width: "88%",
-          height: "80%",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "56px",
+          width: "100%",
+          height: "100%",
+          color: "#eaf0fb",
         }}
       >
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            justifyContent: "space-between",
-            margin: "20px",
-            width: "90%",
-            height: "90%",
+            gap: "20px",
           }}
         >
-          <div
+          <p
             style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "90%",
-              maxHeight: "90%",
-              overflow: "hidden",
-              textAlign: "center",
+              fontSize: 72,
+              fontWeight: "bold",
+              margin: 0,
+              color: "#eaf0fb",
             }}
           >
-            <p style={{ fontSize: 72, fontWeight: "bold" }}>{SITE.title}</p>
-            <p style={{ fontSize: 28 }}>{SITE.desc}</p>
-          </div>
+            {SITE.title}
+          </p>
+          <p
+            style={{
+              fontSize: 32,
+              margin: 0,
+              color: "#9aa6c7",
+              lineHeight: 1.4,
+            }}
+          >
+            {SITE.desc}
+          </p>
+        </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              width: "100%",
-              marginBottom: "8px",
-              fontSize: 28,
-            }}
-          >
-            <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-              {new URL(SITE.website).hostname}
-            </span>
-          </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            fontSize: 26,
+            color: "#8c9eff",
+            borderTop: "1px solid #27304f",
+            paddingTop: "24px",
+          }}
+        >
+          <span>{SITE.author}</span>
+          <span style={{ fontWeight: "bold" }}>
+            {new URL(SITE.website).hostname}
+          </span>
         </div>
       </div>
     </div>

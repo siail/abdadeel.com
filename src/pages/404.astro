@@ -3,23 +3,29 @@ import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import LinkButton from "@components/LinkButton.astro";
 ---
 
-<Layout title={`404 Not Found | ${SITE.title}`}>
+<Layout title={`Page not found | ${SITE.title}`}>
   <Header />
 
-  <main id="main-content">
-    <div class="not-found-wrapper">
-      <h1 aria-label="404 Not Found">404</h1>
-      <span aria-hidden="true">¯\_(ツ)_/¯</span>
-      <p>Page Not Found</p>
-      <LinkButton
-        href="/"
-        className="my-6 underline decoration-dashed underline-offset-8 text-lg"
-      >
-        Go back home
-      </LinkButton>
+  <main id="main-content" class="site-container not-found-shell">
+    <div class="not-found-card">
+      <p class="status-code" aria-hidden="true">
+        404
+      </p>
+      <h1 class="status-title">This page isn't here.</h1>
+      <p class="status-copy">
+        The link may be outdated or the page may have moved. Head back to the
+        homepage or search the archive to find what you're looking for.
+      </p>
+      <div class="status-actions">
+        <a href="/" class="primary-action">
+          Go home
+        </a>
+        <a href="/search" class="secondary-action">
+          Search articles
+        </a>
+      </div>
     </div>
   </main>
 
@@ -29,16 +35,35 @@ import LinkButton from "@components/LinkButton.astro";
 <style>
   @reference "../styles/base.css";
 
-  #main-content {
-    @apply mx-auto flex max-w-3xl flex-1 items-center justify-center;
+  .not-found-shell {
+    @apply flex flex-1 items-center py-20;
   }
-  .not-found-wrapper {
-    @apply mb-14 flex flex-col items-center justify-center;
+
+  .not-found-card {
+    @apply max-w-lg;
   }
-  .not-found-wrapper h1 {
-    @apply text-9xl font-bold text-skin-accent;
+
+  .status-code {
+    @apply font-display text-6xl font-extrabold tracking-tight text-skin-accent sm:text-7xl;
   }
-  .not-found-wrapper p {
-    @apply mt-4 text-2xl sm:text-3xl;
+
+  .status-title {
+    @apply mt-4 font-display text-2xl font-bold tracking-tight text-skin-base sm:text-3xl;
+  }
+
+  .status-copy {
+    @apply mt-3 text-base leading-relaxed text-skin-muted;
+  }
+
+  .status-actions {
+    @apply mt-8 flex flex-wrap items-center gap-3;
+  }
+
+  .primary-action {
+    @apply rounded-lg bg-skin-accent px-4 py-2.5 text-sm font-medium text-skin-inverted transition-opacity duration-150 hover:opacity-90;
+  }
+
+  .secondary-action {
+    @apply rounded-lg border border-skin-line bg-skin-surface px-4 py-2.5 text-sm font-medium text-skin-base transition-colors duration-150 hover:border-skin-accent hover:text-skin-accent;
   }
 </style>
