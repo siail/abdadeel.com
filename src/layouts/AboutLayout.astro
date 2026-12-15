@@ -1,8 +1,9 @@
 ---
-import { SITE } from "@config";
+import { LOGO_IMAGE, SITE } from "@config";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
+import Socials from "@components/Socials.astro";
 import Layout from "./Layout.astro";
 
 export interface Props {
@@ -18,11 +19,73 @@ const { frontmatter } = Astro.props;
 <Layout title={`${frontmatter.title} | ${SITE.title}`}>
   <Header activeNav="about" />
   <Breadcrumbs />
-  <main id="main-content">
-    <section id="about" class="prose mb-28 max-w-3xl prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
-      <slot />
+  <main id="main-content" class="site-container about-shell">
+    <section id="about" class="about-layout">
+      <div class="about-header">
+        {LOGO_IMAGE.enable && (
+          <img
+            src={`/assets/${LOGO_IMAGE.svg ? "logo.svg" : "logo.png"}`}
+            alt="Abdullah Adeel emblem"
+            width={64}
+            height={64}
+            class="about-avatar"
+          />
+        )}
+        <div>
+          <h1 class="about-title">{frontmatter.title}</h1>
+          <p class="about-subtitle">Abdullah Adeel (AB)</p>
+        </div>
+      </div>
+
+      <div class="prose about-prose">
+        <slot />
+      </div>
+
+      <div class="about-connect">
+        <h2 class="connect-heading">Elsewhere</h2>
+        <Socials showLabels />
+      </div>
     </section>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  @reference "../styles/base.css";
+
+  .about-shell {
+    @apply flex-1 pt-4 pb-20;
+  }
+
+  .about-layout {
+    @apply max-w-[65ch];
+  }
+
+  .about-header {
+    @apply flex items-center gap-5 border-b border-skin-line pb-7;
+  }
+
+  .about-avatar {
+    @apply h-16 w-16 rounded-full ring-2 ring-skin-line;
+  }
+
+  .about-title {
+    @apply font-display text-3xl font-extrabold tracking-tight text-skin-base sm:text-4xl;
+  }
+
+  .about-subtitle {
+    @apply mt-1 text-base text-skin-muted;
+  }
+
+  .about-prose {
+    @apply mt-8;
+  }
+
+  .about-connect {
+    @apply mt-12 border-t border-skin-line pt-7;
+  }
+
+  .connect-heading {
+    @apply mb-4 font-display text-lg font-bold text-skin-base;
+  }
+</style>

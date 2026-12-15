@@ -5,20 +5,28 @@ import socialIcons from "@assets/socialIcons";
 
 export interface Props {
   centered?: boolean;
+  showLabels?: boolean;
 }
 
-const { centered = false } = Astro.props;
+const { centered = false, showLabels = false } = Astro.props;
+const activeSocials = SOCIALS.filter(social => social.active);
 ---
 
-<div class={`social-icons ${centered ? "flex" : ""}`}>
-  {SOCIALS.filter(social => social.active).map(social => (
+<div
+  class={`social-links-list ${centered ? "justify-center" : ""} ${showLabels ? "gap-x-5 gap-y-2" : "gap-1"}`}
+>
+  {activeSocials.map(social => (
     <LinkButton
       href={social.href}
-      className="link-button"
+      className={showLabels ? "social-labeled-link" : "social-icon-link"}
       title={social.linkTitle}
+      ariaLabel={social.name}
       external
     >
-      <Fragment set:html={socialIcons[social.name]} />
+      <span class="social-icon-wrap" aria-hidden="true">
+        <Fragment set:html={socialIcons[social.name]} />
+      </span>
+      {showLabels && <span class="text-sm font-medium">{social.name}</span>}
     </LinkButton>
   ))}
 </div>
@@ -26,10 +34,23 @@ const { centered = false } = Astro.props;
 <style>
   @reference "../styles/base.css";
 
-  .social-icons {
-    @apply flex-wrap justify-center gap-1;
+  .social-links-list {
+    @apply flex flex-wrap items-center;
   }
-  .link-button {
-    @apply p-2 hover:rotate-6 sm:p-1;
+
+  .social-icon-link {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-skin-muted hover:bg-skin-surface hover:text-skin-accent;
+  }
+
+  .social-labeled-link {
+    @apply inline-flex items-center gap-1.5 py-1 text-skin-muted hover:text-skin-accent;
+  }
+
+  .social-icon-wrap {
+    @apply inline-flex items-center justify-center;
+  }
+
+  .social-icon-wrap :global(svg.icon-tabler) {
+    @apply scale-[0.82];
   }
 </style>
