@@ -1,0 +1,71 @@
+---
+import { SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import Main from "@layouts/Main.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import ProjectList from "@components/ProjectList.astro";
+import { PROJECTS, WORK_AREAS } from "../work";
+---
+
+<Layout
+  title={`Work | ${SITE.title}`}
+  description="What Abdullah Adeel works on: live broadcast graphics, Rust services and open source tools."
+>
+  <Header activeNav="work" />
+  <Main
+    pageTitle="Work"
+    pageDesc="My day job is software for live broadcast graphics. This is what I spent the second half of 2026 on, and what I've published on the side."
+  >
+    {WORK_AREAS.map(({ title, summary, detail, stack }) => (
+      <section class="area">
+        <h2>{title}</h2>
+        <p class="summary">{summary}</p>
+        <p>{detail}</p>
+        <ul aria-label="Built with">
+          {stack.map(item => (
+            <li class="badge">{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="projects">
+      <h2 id="open-source">Open source</h2>
+      <ProjectList projects={PROJECTS} />
+    </section>
+  </Main>
+  <Footer />
+</Layout>
+
+<style>
+  @reference "../styles/base.css";
+
+  .area {
+    @apply border-t py-8;
+  }
+
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .area p {
+    @apply mt-2 leading-7 text-pretty text-muted-foreground;
+  }
+
+  .area .summary {
+    @apply text-foreground;
+  }
+
+  .area ul {
+    @apply mt-4 flex flex-wrap gap-1.5;
+  }
+
+  .projects {
+    @apply border-t pt-8;
+  }
+
+  .projects h2 {
+    @apply mb-5;
+  }
+</style>

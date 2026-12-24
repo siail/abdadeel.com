@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from "astro:content";
+import formatDate from "@utils/formatDate";
+import { slugifyStr } from "@utils/slugify";
+
+export interface Props {
+  posts: CollectionEntry<"blog">[];
+  dateFormat?: Intl.DateTimeFormatOptions;
+}
+
+const { posts, dateFormat } = Astro.props;
+---
+
+<ul>
+  {posts.map(({ id, data }) => (
+    <li>
+      <a href={`/posts/${id}`}>
+        <span class="title" transition:name={slugifyStr(data.title)}>
+          {data.title}
+        </span>
+        <time datetime={data.pubDatetime.toISOString()}>
+          {formatDate(data.pubDatetime, dateFormat)}
+        </time>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  @reference "../styles/base.css";
+
+  a {
+    @apply -mx-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted;
+  }
+
+  .title {
+    @apply leading-6 font-medium text-balance;
+  }
+
+  time {
+    @apply shrink-0 text-sm text-muted-foreground tabular-nums;
+  }
+</style>

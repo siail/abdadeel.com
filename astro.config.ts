@@ -11,6 +11,10 @@ import { SITE } from "./src/config";
 export default defineConfig({
   site: SITE.website,
   compressHTML: true,
+  // The archive used to be paginated.
+  redirects: Object.fromEntries(
+    [1, 2, 3, 4, 5].map(page => [`/posts/${page}`, "/posts"])
+  ),
   integrations: [react(), sitemap()],
   markdown: {
     processor: unified({
@@ -25,8 +29,8 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      theme: "one-dark-pro",
-      wrap: true,
+      theme: "css-variables",
+      wrap: false,
     },
   },
   vite: {

@@ -3,154 +3,73 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import Card from "@components/Card";
-import Socials from "@components/Socials.astro";
-import Tag from "@components/Tag.astro";
-import Datetime from "@components/Datetime";
+import PostRows from "@components/PostRows.astro";
+import ProjectList from "@components/ProjectList.astro";
 import getSortedPosts from "@utils/getSortedPosts";
-import { slugifyStr } from "@utils/slugify";
-import { SOCIALS } from "@config";
+import { PROJECTS, WORK_AREAS } from "../work";
 
-const posts = await getCollection("blog");
-const sortedPosts = getSortedPosts(posts);
-const [leadPost, ...otherPosts] = sortedPosts;
-const recentPosts = otherPosts.slice(0, 6);
-
-const tagCounts = new Map<string, number>();
-for (const post of sortedPosts) {
-  for (const rawTag of post.data.tags) {
-    const tag = slugifyStr(rawTag);
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-  }
-}
-
-const topTags = [...tagCounts.entries()].sort(
-  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
-);
-
-const leadImage =
-  leadPost &&
-  (typeof leadPost.data.ogImage === "string"
-    ? leadPost.data.ogImage
-    : leadPost.data.ogImage?.src);
-
-const hasActiveSocials = SOCIALS.some(social => social.active);
+const posts = getSortedPosts(await getCollection("blog"));
 ---
 
 <Layout>
   <Header />
-  <main id="main-content" class="flex-1">
-    <section id="hero" class="hero-section">
-      <div class="site-container">
-        <div class="hero-grid hero-enter">
-          <div class="hero-intro">
-            <h1 class="hero-title">Abdullah Adeel</h1>
-            <p class="hero-lead">
-              Software engineer who loves building things for the web and
-              writing clear notes on how languages, runtimes, and backend
-              systems work under the hood.
-            </p>
-
-            <div class="hero-links">
-              {hasActiveSocials && <Socials showLabels />}
-              <a
-                href="/rss.xml"
-                target="_blank"
-                rel="noopener"
-                class="rss-pill"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 11a9 9 0 0 1 9 9"></path>
-                  <path d="M4 4a16 16 0 0 1 16 16"></path>
-                  <circle cx="5" cy="19" r="1"></circle>
-                </svg>
-                <span>RSS</span>
-              </a>
-            </div>
-          </div>
-
-          {leadPost && (
-            <article class="spotlight-frame">
-              <a href={`/posts/${leadPost.id}`} class="spotlight-link group">
-                {leadImage && (
-                  <div class="spotlight-media">
-                    <img
-                      src={leadImage}
-                      alt={leadPost.data.title}
-                      class="spotlight-image"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
-                )}
-                <div class="spotlight-body">
-                  <div class="spotlight-meta">
-                    <Datetime pubDatetime={leadPost.data.pubDatetime} />
-                    <span class="spotlight-badge">Latest</span>
-                  </div>
-                  <h2
-                    class="spotlight-title"
-                    style={{
-                      viewTransitionName: slugifyStr(leadPost.data.title),
-                    }}
-                  >
-                    {leadPost.data.title}
-                  </h2>
-                  <p class="spotlight-desc">{leadPost.data.description}</p>
-                  <span class="spotlight-cta">Read article</span>
-                </div>
-              </a>
-            </article>
-          )}
-        </div>
+  <main id="main-content" class="site-container">
+    <section class="intro">
+      <h1>Abdullah Adeel</h1>
+      <p>
+        I'm a software engineer in Germany. I build software for live broadcast
+        graphics, from the interface an operator clicks to the Rust services
+        behind it, and I write about what I learn along the way.
+      </p>
+      <div>
+        <a href="/work" class="button-primary">
+          See my work
+        </a>
+        <a href="https://github.com/siail" class="button-outline">
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/mabdullahsial"
+          class="button-outline"
+        >
+          LinkedIn
+        </a>
       </div>
     </section>
 
-    <section id="writing" class="writing-section">
-      <div class="site-container">
-        <div class="section-header">
-          <h2 class="section-title">Writing</h2>
-          <a href="/posts" class="section-action">
-            All {sortedPosts.length} posts
-          </a>
-        </div>
-
-        <ul class="border-t border-skin-line">
-          {recentPosts.map(({ data, id }) => (
-            <Card href={`/posts/${id}`} frontmatter={data} secHeading={false} />
-          ))}
-        </ul>
+    <section aria-labelledby="writing">
+      <div class="head">
+        <h2 id="writing">Writing</h2>
+        <a href="/posts">All {posts.length} posts</a>
       </div>
+      <PostRows
+        posts={posts.slice(0, 6)}
+        dateFormat={{ month: "short", year: "numeric" }}
+      />
     </section>
 
-    {topTags.length > 0 && (
-      <section id="topics" class="topics-section">
-        <div class="site-container">
-          <div class="section-header">
-            <h2 class="section-title">Topics</h2>
-            <a href="/tags" class="section-action">
-              Browse all tags
-            </a>
-          </div>
-          <ul class="topics-list">
-            {topTags.map(([tag, count]) => (
-              <Tag name={tag} count={count} size="lg" />
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
+    <section aria-labelledby="work">
+      <div class="head">
+        <h2 id="work">Work</h2>
+        <a href="/work">More about my work</a>
+      </div>
+      <ul class="areas">
+        {WORK_AREAS.map(({ title, summary }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="open-source">
+      <div class="head">
+        <h2 id="open-source">Open source</h2>
+        <a href="/work#open-source">All projects</a>
+      </div>
+      <ProjectList projects={PROJECTS.slice(0, 4)} />
+    </section>
   </main>
   <Footer />
 </Layout>
@@ -158,95 +77,43 @@ const hasActiveSocials = SOCIALS.some(social => social.active);
 <style>
   @reference "../styles/base.css";
 
-  .hero-section {
-    @apply border-b border-skin-line py-12 sm:py-16 lg:py-20;
+  main {
+    @apply flex-1 space-y-16 pt-12 pb-20 sm:space-y-20 sm:pt-20 sm:pb-28;
   }
 
-  .hero-grid {
-    @apply grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12;
+  h1 {
+    @apply text-4xl font-semibold tracking-tighter sm:text-5xl;
   }
 
-  .hero-intro {
-    @apply lg:col-span-7;
+  .intro p {
+    @apply mt-5 text-lg leading-8 text-pretty text-muted-foreground;
   }
 
-  .hero-title {
-    @apply font-display text-4xl font-extrabold tracking-tight text-skin-base sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06];
+  .intro div {
+    @apply mt-7 flex flex-wrap gap-2;
   }
 
-  .hero-lead {
-    @apply mt-5 max-w-[46ch] text-lg leading-relaxed text-skin-muted sm:text-[1.1875rem];
+  .head {
+    @apply mb-3 flex items-baseline justify-between gap-6;
   }
 
-  .hero-links {
-    @apply mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-skin-line pt-6;
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
   }
 
-  .rss-pill {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-skin-line bg-skin-surface px-2.5 py-1 text-sm font-medium text-skin-base hover:border-skin-accent hover:text-skin-accent;
+  .head a {
+    @apply py-2 text-sm text-muted-foreground transition-colors hover:text-foreground;
   }
 
-  .spotlight-frame {
-    @apply overflow-hidden rounded-2xl border border-skin-line bg-skin-elevated lg:col-span-5;
+  .areas {
+    @apply grid gap-x-8 gap-y-6 sm:grid-cols-2;
   }
 
-  .spotlight-link {
-    @apply block h-full focus-visible:outline-none;
+  h3 {
+    @apply font-medium;
   }
 
-  .spotlight-media {
-    @apply aspect-[16/9] w-full overflow-hidden border-b border-skin-line bg-skin-surface;
-  }
-
-  .spotlight-image {
-    @apply h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02];
-  }
-
-  .spotlight-body {
-    @apply p-6;
-  }
-
-  .spotlight-meta {
-    @apply flex items-center justify-between gap-3;
-  }
-
-  .spotlight-badge {
-    @apply rounded-md bg-skin-surface px-2 py-0.5 text-xs font-medium text-skin-accent;
-  }
-
-  .spotlight-title {
-    @apply mt-3 font-display text-xl leading-snug font-bold tracking-tight text-skin-base transition-colors duration-150 group-hover:text-skin-accent sm:text-2xl;
-  }
-
-  .spotlight-desc {
-    @apply mt-2.5 text-sm leading-relaxed text-skin-muted;
-  }
-
-  .spotlight-cta {
-    @apply mt-5 inline-block text-sm font-medium text-skin-accent underline decoration-skin-accent/40 underline-offset-4 transition-colors duration-150 group-hover:decoration-skin-accent;
-  }
-
-  .writing-section {
-    @apply py-14 sm:py-16;
-  }
-
-  .topics-section {
-    @apply border-t border-skin-line py-14 sm:py-16;
-  }
-
-  .section-header {
-    @apply mb-6 flex items-baseline justify-between gap-4;
-  }
-
-  .section-title {
-    @apply font-display text-2xl font-bold tracking-tight text-skin-base sm:text-[1.75rem];
-  }
-
-  .section-action {
-    @apply text-sm font-medium text-skin-accent underline decoration-skin-accent/35 underline-offset-4 hover:decoration-skin-accent;
-  }
-
-  .topics-list {
-    @apply flex flex-wrap gap-2.5;
+  .areas p {
+    @apply mt-1 text-sm leading-6 text-muted-foreground;
   }
 </style>

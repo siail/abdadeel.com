@@ -3,24 +3,16 @@ import type { Site, SocialObjects } from "./types";
 export const SITE: Site = {
   website: "https://abdadeel.com", // replace this with your deployed domain
   author: "Abdullah Adeel | abdadeel",
-  desc: "A blog about web development, programming, and other stuff.",
+  desc: "Abdullah Adeel builds software for live broadcast graphics and writes about programming languages and web development.",
   title: "abdadeel",
-  ogImage: "og-image-default.jpg",
+  ogImage: "og.png",
   lightAndDarkMode: true,
-  postPerPage: 3,
 };
 
 export const LOCALE = {
   lang: "en", // html lang code. Set this empty and default will be "en"
   langTag: ["en-EN"], // BCP 47 Language Tags. Set this empty [] to use the environment default
 } as const;
-
-export const LOGO_IMAGE = {
-  enable: true,
-  svg: false,
-  width: 45,
-  height: 45,
-};
 
 export const SOCIALS: SocialObjects = [
   {

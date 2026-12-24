@@ -29,9 +29,9 @@ const tags = [...tagCounts.entries()].sort(
     pageTitle="Tags"
     pageDesc="Browse articles by language, framework, or topic."
   >
-    <ul class="flex flex-wrap gap-3">
+    <ul class="flex flex-wrap gap-2">
       {tags.map(([tag, count]) => (
-        <Tag name={tag} count={count} size="lg" />
+        <Tag name={tag} count={count} />
       ))}
     </ul>
   </Main>

@@ -1,44 +1,24 @@
+import { readFile } from "node:fs/promises";
 import satori, { type SatoriOptions } from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/poppins.regular.ttf"
+const loadFont = (weight: 500 | 600) =>
+  readFile(
+    `node_modules/@fontsource/geist/files/geist-latin-${weight}-normal.woff`
   );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
 
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/poppins.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
+const [medium, semibold] = await Promise.all([loadFont(500), loadFont(600)]);
 
 const options: SatoriOptions = {
   width: 1200,
   height: 630,
   embedFont: true,
   fonts: [
-    {
-      name: "Poppins",
-      data: fontRegular,
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "Poppins",
-      data: fontBold,
-      weight: 600,
-      style: "normal",
-    },
+    { name: "Geist", data: medium, weight: 500, style: "normal" },
+    { name: "Geist", data: semibold, weight: 600, style: "normal" },
   ],
 };
 

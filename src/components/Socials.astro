@@ -1,56 +1,31 @@
 ---
 import { SOCIALS } from "@config";
-import LinkButton from "./LinkButton.astro";
-import socialIcons from "@assets/socialIcons";
 
-export interface Props {
-  centered?: boolean;
-  showLabels?: boolean;
-}
-
-const { centered = false, showLabels = false } = Astro.props;
-const activeSocials = SOCIALS.filter(social => social.active);
+const links = [
+  ...SOCIALS.filter(({ active }) => active).map(({ name, href }) => ({
+    name: name === "Github" ? "GitHub" : name,
+    href,
+  })),
+  { name: "RSS", href: "/rss.xml" },
+];
 ---
 
-<div
-  class={`social-links-list ${centered ? "justify-center" : ""} ${showLabels ? "gap-x-5 gap-y-2" : "gap-1"}`}
->
-  {activeSocials.map(social => (
-    <LinkButton
-      href={social.href}
-      className={showLabels ? "social-labeled-link" : "social-icon-link"}
-      title={social.linkTitle}
-      ariaLabel={social.name}
-      external
-    >
-      <span class="social-icon-wrap" aria-hidden="true">
-        <Fragment set:html={socialIcons[social.name]} />
-      </span>
-      {showLabels && <span class="text-sm font-medium">{social.name}</span>}
-    </LinkButton>
+<ul>
+  {links.map(({ name, href }) => (
+    <li>
+      <a href={href}>{name}</a>
+    </li>
   ))}
-</div>
+</ul>
 
 <style>
   @reference "../styles/base.css";
 
-  .social-links-list {
-    @apply flex flex-wrap items-center;
+  ul {
+    @apply flex flex-wrap gap-x-5 gap-y-1;
   }
 
-  .social-icon-link {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-skin-muted hover:bg-skin-surface hover:text-skin-accent;
-  }
-
-  .social-labeled-link {
-    @apply inline-flex items-center gap-1.5 py-1 text-skin-muted hover:text-skin-accent;
-  }
-
-  .social-icon-wrap {
-    @apply inline-flex items-center justify-center;
-  }
-
-  .social-icon-wrap :global(svg.icon-tabler) {
-    @apply scale-[0.82];
+  a {
+    @apply inline-block py-1 transition-colors hover:text-foreground;
   }
 </style>

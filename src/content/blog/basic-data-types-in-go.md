@@ -60,7 +60,7 @@ In this article, we will focus and discuss the details about these data types ğŸ
   - [uint32](#intergers-u)
   - [uint64](#intergers-u)
   - [uintptr](#intergers-u)
-- [Complex Numbers](complex)
+- [Complex Numbers](#complex)
 
 <div id="string"></div>
 
