@@ -5,10 +5,8 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import NightDrive from "@components/art/NightDrive.astro";
 import PostRows from "@components/PostRows.astro";
-import ProjectList from "@components/ProjectList.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import { homeSchema } from "@utils/structuredData";
-import { PROJECTS } from "../work";
 
 const posts = getSortedPosts(await getCollection("blog"));
 ---
@@ -52,11 +50,6 @@ const posts = getSortedPosts(await getCollection("blog"));
         dateFormat={{ month: "short", year: "numeric" }}
       />
     </section>
-
-    <section aria-labelledby="open-source">
-      <h2 id="open-source">Open source</h2>
-      <ProjectList projects={PROJECTS} />
-    </section>
   </main>
   <Footer />
 </Layout>
@@ -82,7 +75,7 @@ const posts = getSortedPosts(await getCollection("blog"));
     }
 
     .picture {
-      @apply sticky top-8 col-start-2 row-span-3 row-start-1 self-start;
+      @apply sticky top-8 col-start-2 row-span-2 row-start-1 self-start;
     }
   }
 
@@ -102,12 +95,8 @@ const posts = getSortedPosts(await getCollection("blog"));
     @apply mb-3 flex items-baseline justify-between gap-6;
   }
 
-  .head h2 {
-    @apply mb-0;
-  }
-
   h2 {
-    @apply mb-4 text-lg font-semibold tracking-tight;
+    @apply text-lg font-semibold tracking-tight;
   }
 
   .head a {

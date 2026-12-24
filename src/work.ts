@@ -5,13 +5,6 @@ export interface WorkArea {
   stack: string[];
 }
 
-export interface Project {
-  name: string;
-  href: string;
-  summary: string;
-  stack: string[];
-}
-
 export const WORK_AREAS: WorkArea[] = [
   {
     title: "Interfaces for live operators",
@@ -44,48 +37,5 @@ export const WORK_AREAS: WorkArea[] = [
     detail:
       "I moved build and test jobs from Windows machines to Linux containers, and wrote end-to-end suites that click through the product the way an operator would.",
     stack: ["Playwright", "Cypress", "Vitest", "CircleCI"],
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    name: "slane",
-    href: "https://github.com/siail/slane",
-    summary:
-      "One folder per feature, with a git worktree for every repo it touches. A CLI and a VS Code extension.",
-    stack: ["TypeScript", "Bun"],
-  },
-  {
-    name: "textcon",
-    href: "https://github.com/siail/textcon",
-    summary:
-      "State management on top of React context, with selectors so components re-render only for what they read.",
-    stack: ["TypeScript", "React"],
-  },
-  {
-    name: "next-auth-http-adapter",
-    href: "https://github.com/siail/next-auth-http-adapter",
-    summary:
-      "Lets next-auth use any HTTP API as its database, so your own backend stays the source of truth.",
-    stack: ["TypeScript", "Next.js"],
-  },
-  {
-    name: "safe-dispatcher",
-    href: "https://github.com/siail/safe-dispatcher",
-    summary: "A small, fully typed event emitter with no dependencies.",
-    stack: ["TypeScript"],
-  },
-  {
-    name: "fast-vote",
-    href: "https://github.com/siail/fast-vote",
-    summary: "A real-time voting app.",
-    stack: ["FastAPI", "TypeScript"],
-  },
-  {
-    name: "fcc-fastapi-jwt",
-    href: "https://github.com/siail/fcc-fastapi-jwt",
-    summary:
-      "The code behind my freeCodeCamp article on JWT authentication in FastAPI.",
-    stack: ["Python", "FastAPI"],
   },
 ];
