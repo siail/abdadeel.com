@@ -11,7 +11,7 @@ tags:
   - webassembly
   - wasm
   - rust
-description: Harnessing Web Assembly for High Performance
+description: What WebAssembly is good for, and how to write a module in Rust, build it with wasm-pack and call it from JavaScript.
 conicalUrl: https://dev.to/abdadeel/supercharge-your-web-apps-harnessing-web-assembly-for-high-performance-f4d
 ---
 

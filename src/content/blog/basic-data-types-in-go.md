@@ -110,7 +110,7 @@ Boolean is the same as pretty much any other programming language with `true` an
 var isPaidCustomer bool = true;
 ```
 
-<h1> Integers Type </h1>
+<h2> Integers Type </h2>
 
 Integer types are differed by the memory allocation of the particular variable. To make it more clear. Let's take an example.
 Let's define a variable and initialize it with a number and a data type of `int8`.

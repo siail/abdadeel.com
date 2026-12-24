@@ -17,14 +17,14 @@ const searchList = posts.map(({ data, id }) => ({
 }));
 ---
 
-<Layout title={`Search | ${SITE.title}`}>
+<Layout title={`Search | ${SITE.author}`} noindex>
   <Header activeNav="search" />
   <Main pageTitle="Search">
     <SearchBar client:load searchList={searchList} />
     <noscript>
       <p class="mt-6 text-muted-foreground">
         Search needs JavaScript. You can still{" "}
-        <a href="/posts" class="text-link" set:text="browse all posts" />.
+        <a href="/posts/" class="text-link" set:text="browse all posts" />.
       </p>
     </noscript>
   </Main>

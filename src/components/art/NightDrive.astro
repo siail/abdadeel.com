@@ -1,0 +1,274 @@
+---
+import { Image } from "astro:assets";
+import nightDrive from "@assets/art/night-drive.png";
+import Sparkles from "./Sparkles.astro";
+---
+
+<div class="frame">
+  <div class="scene">
+    <Image
+      src={nightDrive}
+      alt="Illustration of a red sports car driving at dusk between cornfields, past a farm with one lit window. An airliner crosses the sky below a huge glowing black hole that bends the lines around it."
+      widths={[416, 640, 832]}
+      quality={70}
+      sizes="(min-width: 72rem) 416px, (min-width: 45rem) 672px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <svg viewBox="0 0 800 1200" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo">
+          <stop offset="0.56" stop-color="#ffb03b" stop-opacity="0"></stop>
+          <stop offset="0.6" stop-color="#ffb03b" stop-opacity="0.55"></stop>
+          <stop offset="1" stop-color="#ff5a8c" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="tail-light">
+          <stop offset="0" stop-color="#ff6a4d"></stop>
+          <stop offset="1" stop-color="#ff2d3d" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="window-light">
+          <stop offset="0" stop-color="#ffd45e"></stop>
+          <stop offset="1" stop-color="#ffd45e" stop-opacity="0"></stop>
+        </radialGradient>
+        <linearGradient id="contrail">
+          <stop offset="0" stop-color="#fff4e0" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="#fff4e0"></stop>
+        </linearGradient>
+        <clipPath id="behind-disc">
+          <path
+            transform="translate(400 345) rotate(-9.2)"
+            d="M-200-200H200V-6H-200ZM-200 42H200V200H-200Z"
+          ></path>
+        </clipPath>
+      </defs>
+
+      <circle class="halo" cx="400" cy="345" r="345" fill="url(#halo)"></circle>
+      <g clip-path="url(#behind-disc)">
+        <g class="orbit">
+          {[90, 60, 30].map(length => (
+            <circle
+              r="124"
+              pathLength="360"
+              stroke-dasharray={`${length} ${360 - length}`}
+              stroke-dashoffset={-(90 - length) / 2}
+            />
+          ))}
+        </g>
+      </g>
+
+      <Sparkles
+        at={[
+          [545, 32],
+          [102, 232],
+          [691, 114],
+          [43, 479],
+          [340, 606],
+          [708, 623],
+          [249, 690],
+          [693, 574],
+        ]}
+      />
+      <path
+        class="shooting-star"
+        d="M0 0L-90-34"
+        stroke="url(#contrail)"
+      ></path>
+
+      <g class="plane">
+        <g transform="rotate(-8) scale(.7)">
+          <path
+            fill="url(#contrail)"
+            d="M-84-1L-560-6L-560 6L-84 3ZM-60 11L-480 7L-480 19L-60 15Z"
+          ></path>
+          <g stroke="#0a0920" stroke-width="5" stroke-linejoin="round">
+            <path fill="#ff6b4a" d="M-50-8L-76-42L-90-42L-80-5Z"></path>
+            <path
+              fill="#fff4e0"
+              d="M-80-7L52-10C74-9 84-1 86 3C80 10 62 11 44 11L-30 11C-54 9-70 1-80-7Z"
+            ></path>
+            <ellipse fill="#ff6b4a" cx="16" cy="18" rx="14" ry="7"></ellipse>
+            <path
+              fill="#a9c1ff"
+              d="M26 4L-42 44L-54 44L-16 3ZM-62-4L-96 4L-104 1L-80-7Z"
+            ></path>
+          </g>
+          <path
+            stroke="#0a0920"
+            stroke-width="4"
+            stroke-dasharray="3.4 4.6"
+            d="M-46-2.6H58"
+          ></path>
+          <path fill="#0a0920" d="M66-5L74-3L72 0L64 0Z"></path>
+          <circle
+            class="beacon"
+            cx="-83"
+            cy="-44"
+            r="7"
+            fill="#ff4d3d"
+          ></circle>
+          <circle class="beacon" cx="-48" cy="46" r="7" fill="#7dffb0"></circle>
+        </g>
+      </g>
+
+      <circle
+        class="window"
+        cx="180"
+        cy="880"
+        r="42"
+        fill="url(#window-light)"
+      ></circle>
+      {[431, 481].map(x => (
+        <circle
+          class="tail-light"
+          cx={x}
+          cy="1059"
+          r="26"
+          fill="url(#tail-light)"
+        />
+      ))}
+    </svg>
+  </div>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #0a0920;
+  }
+
+  /* The picture is taller than its frame on small screens, so trim it at both ends. */
+  .scene {
+    position: absolute;
+    inset-inline: 0;
+    top: -15%;
+  }
+
+  .scene :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .halo {
+    animation: glow 7s ease-in-out infinite alternate;
+  }
+
+  .orbit {
+    transform: translate(400px, 345px);
+    animation: orbit 9s linear infinite;
+  }
+
+  .orbit circle {
+    fill: none;
+    stroke: #fff8e1;
+    stroke-width: 6;
+    opacity: 0.35;
+  }
+
+  .shooting-star {
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: streak 13s ease-in 4s infinite;
+  }
+
+  .plane {
+    transform: translate(592px, 664px);
+    animation: fly 55s linear -24s infinite;
+  }
+
+  .beacon {
+    animation: blink 1.8s steps(1) infinite;
+  }
+
+  .beacon + .beacon {
+    animation-delay: 0.9s;
+  }
+
+  .window {
+    opacity: 0.5;
+    animation: glow 5s ease-in-out infinite alternate;
+  }
+
+  .tail-light {
+    opacity: 0.7;
+    animation: glow 2.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      opacity: 0.25;
+    }
+
+    to {
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: translate(400px, 345px) rotate(-1turn);
+    }
+  }
+
+  @keyframes streak {
+    0% {
+      opacity: 0;
+      transform: translate(90px, 40px);
+    }
+
+    1.5% {
+      opacity: 1;
+    }
+
+    6%,
+    100% {
+      opacity: 0;
+      transform: translate(330px, 130px);
+    }
+  }
+
+  @keyframes fly {
+    from {
+      transform: translate(-100px, 761px);
+    }
+
+    to {
+      transform: translate(1300px, 565px);
+    }
+  }
+
+  @keyframes blink {
+    0% {
+      opacity: 1;
+    }
+
+    12% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg * {
+      animation: none !important;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .frame {
+      aspect-ratio: 2 / 3;
+    }
+
+    .scene {
+      top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import astronaut from "@assets/art/astronaut.png";
+import planet from "@assets/art/ringed-planet.png";
+import Sparkles from "./Sparkles.astro";
+
+const sizing = {
+  widths: [672, 1008, 1344],
+  sizes: "(min-width: 45rem) 672px, 100vw",
+};
+---
+
+<div class="frame">
+  <Image
+    src={planet}
+    alt="Illustration of an astronaut with a cut tether, waving while drifting past a ringed planet."
+    quality={70}
+    {...sizing}
+  />
+  <svg viewBox="0 0 800 630" aria-hidden="true">
+    <Sparkles
+      at={[
+        [343, 47],
+        [451, 33],
+        [43, 431],
+        [693, 498],
+        [249, 621],
+      ]}
+    />
+  </svg>
+  <Image src={astronaut} alt="" class="astronaut" {...sizing} />
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #0d0a28;
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  svg,
+  .frame :global(.astronaut) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .frame :global(.astronaut) {
+    transform-origin: 75% 50%;
+    animation: drift 11s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translate(1%, 2.5%) rotate(-5deg);
+    }
+
+    to {
+      transform: translate(-2%, -4%) rotate(6deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame :global(.astronaut) {
+      animation: none;
+    }
+  }
+</style>

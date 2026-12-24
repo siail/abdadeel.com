@@ -2,8 +2,8 @@ import type { Site, SocialObjects } from "./types";
 
 export const SITE: Site = {
   website: "https://abdadeel.com", // replace this with your deployed domain
-  author: "Abdullah Adeel | abdadeel",
-  desc: "Abdullah Adeel builds software for live broadcast graphics and writes about programming languages and web development.",
+  author: "Abdullah Adeel",
+  desc: "Abdullah Adeel loves solving problems with software and writes about programming languages and web development.",
   title: "abdadeel",
   ogImage: "og.png",
   lightAndDarkMode: true,

@@ -9,9 +9,9 @@ export interface Props {
 const { activeNav } = Astro.props;
 
 const links = [
-  { id: "posts", href: "/posts", label: "Writing" },
-  { id: "work", href: "/work", label: "Work" },
-  { id: "about", href: "/about", label: "About" },
+  { id: "posts", href: "/posts/", label: "Writing" },
+  { id: "work", href: "/work/", label: "Work" },
+  { id: "about", href: "/about/", label: "About" },
 ];
 ---
 
@@ -35,7 +35,7 @@ const links = [
 
     <div class="actions">
       <a
-        href="/search"
+        href="/search/"
         class="button-icon"
         aria-label="Search articles"
         aria-current={activeNav === "search" ? "page" : undefined}

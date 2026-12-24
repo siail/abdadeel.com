@@ -37,7 +37,11 @@ const tagPosts = getPostsByTag(posts, tag);
 const sortTagsPost = getSortedPosts(tagPosts);
 ---
 
-<Layout title={`Tag: ${tag} | ${SITE.title}`}>
+<Layout
+  title={`Posts about ${tag} | ${SITE.author}`}
+  description={`Articles about ${tag}: ${sortTagsPost.map(({ data }) => data.title).join("; ")}.`}
+  noindex={sortTagsPost.length === 1}
+>
   <Header activeNav="tags" />
   <Main
     pageTitle={tag}
@@ -45,7 +49,7 @@ const sortTagsPost = getSortedPosts(tagPosts);
   >
     <ul class="space-y-1">
       {sortTagsPost.map(({ data, id }) => (
-        <Card href={`/posts/${id}`} frontmatter={data} />
+        <Card href={`/posts/${id}/`} frontmatter={data} />
       ))}
     </ul>
   </Main>

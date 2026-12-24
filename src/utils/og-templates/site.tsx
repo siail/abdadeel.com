@@ -1,9 +1,10 @@
 import Sheet from "./sheet";
 
-export default () => (
+export default (picture: string) => (
   <Sheet
     title="Abdullah Adeel"
     titleSize={120}
-    line="Software engineer, live broadcast graphics"
+    line="Solving problems with software"
+    picture={picture}
   />
 );

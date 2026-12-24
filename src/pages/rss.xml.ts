@@ -7,11 +7,11 @@ export async function GET() {
   const posts = await getCollection("blog");
   const sortedPosts = getSortedPosts(posts);
   return rss({
-    title: SITE.title,
+    title: SITE.author,
     description: SITE.desc,
     site: SITE.website,
     items: sortedPosts.map(({ data, id }) => ({
-      link: `posts/${id}`,
+      link: `/posts/${id}/`,
       title: data.title,
       description: data.description,
       pubDate: new Date(data.pubDatetime),

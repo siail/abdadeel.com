@@ -23,7 +23,10 @@ const tags = [...tagCounts.entries()].sort(
 );
 ---
 
-<Layout title={`Tags | ${SITE.title}`}>
+<Layout
+  title={`Tags | ${SITE.author}`}
+  description="Browse Abdullah Adeel's articles by language, framework or topic."
+>
   <Header activeNav="tags" />
   <Main
     pageTitle="Tags"

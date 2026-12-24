@@ -1,0 +1,41 @@
+---
+export interface Props {
+  /** Star positions in the units of the surrounding svg. */
+  at: [x: number, y: number][];
+}
+
+const { at } = Astro.props;
+---
+
+{at.map(([x, y], index) => (
+  <path
+    transform={`translate(${x} ${y})`}
+    d="M0-16Q1.5-1.5 16 0Q1.5 1.5 0 16Q-1.5 1.5-16 0Q-1.5-1.5 0-16Z"
+    style={`animation-delay: ${-index * 1.7}s`}
+  />
+))}
+
+<style>
+  path {
+    fill: #fff8e1;
+    opacity: 0;
+    animation: twinkle 5s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    40%,
+    100% {
+      opacity: 0;
+    }
+
+    20% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      animation: none;
+    }
+  }
+</style>

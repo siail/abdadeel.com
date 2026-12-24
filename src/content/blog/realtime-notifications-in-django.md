@@ -12,7 +12,7 @@ tags:
   - python
   - nextjs
   - backend
-description: How to add real-time notifications with Django and NextJS
+description: How to add real-time notifications to a Django and Next.js app with PubNub, without the extra complexity of Django Channels.
 conicalUrl: https://dev.to/abdadeel/how-to-add-real-time-notifications-with-django-and-nextjs-4p5e
 ---
 

@@ -30,11 +30,11 @@ In other words, if `concurrency`, `scalability`, and `reliability` are the main 
 To start, you'll first have to install both Erlang and Elixir on your machine. To install on your respective operating system, visit [installation guide](https://elixir-lang.org/install.html).
 After you have successfully installed Elixir, you should be able to type the following command in your terminal without any error.
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638900996243/hFj-Mu27g.png)
+![Terminal output of elixir -v showing Elixir 1.12.0 on Erlang/OTP 24](https://cdn.hashnode.com/res/hashnode/image/upload/v1638900996243/hFj-Mu27g.png)
 
 After this, type `iex` in your terminal and this should start an interactive elixir shell and you should be able to perform basic arithmetic operators there as shown below.
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638901176734/MSen0Zdzh.png)
+![Interactive Elixir shell evaluating basic arithmetic such as 1 + 2 and div(10, 3)](https://cdn.hashnode.com/res/hashnode/image/upload/v1638901176734/MSen0Zdzh.png)
 
 This interactive shell is good for basic things but if you want to work with a large elixir codebase, it's obvious that you need an IDE or text editor. Obviously 😁.
 For that, use `mix` to create a new elixir project. `mix` is the dependency and command line manager for elixir. Think of it as `npm` for node, `cargo/rustc` for rust, or `pip` for python.
@@ -46,7 +46,7 @@ mix new my_project
 
 and then open the folder in your favorite text editor.
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638901856439/EbbQKhyDV.png)
+![Files of a new mix project, with lib, test and mix.exs](https://cdn.hashnode.com/res/hashnode/image/upload/v1638901856439/EbbQKhyDV.png)
 
 Looking at the folder structure, you can see that `mix` pretty much set up the whole project for you including the `git` initializing. The main application code lives in the `lib` folder. Another cool thing about the elixir is that it comes pre-configured with very good testing support. `mix.exs` is the file, where mix keeps track of all the project dependencies just like a `package.json` file for `node`. Now it's time to see some elixir magic. Open `lib/my_project.ex`. Remember, the name of the file in the `lib` folder would be the same as the name of your project. When you open the file, the default module is something like this 👇.
 
@@ -89,7 +89,7 @@ mix deps.get
 
 To generate docs, run the following command and it should create a new folder name `doc` in project directory with all the HTML files for the documentation.
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638903772564/EIGwGxhFd.png)
+![Terminal output of mix deps.get installing ex_doc and its dependencies](https://cdn.hashnode.com/res/hashnode/image/upload/v1638903772564/EIGwGxhFd.png)
 
 Execute the following command to generate docs
 
@@ -97,11 +97,11 @@ Execute the following command to generate docs
 mix docs
 ```
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638903865179/5nH6Wndzg.png)
+![Terminal output of mix docs next to the generated doc folder](https://cdn.hashnode.com/res/hashnode/image/upload/v1638903865179/5nH6Wndzg.png)
 
 Opening `index.html` with `liveserver` will reveal docs.
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1638904004002/DyAwjvhsa.png)
+![Generated documentation page listing the MyProject module](https://cdn.hashnode.com/res/hashnode/image/upload/v1638904004002/DyAwjvhsa.png)
 
 <hr>
 

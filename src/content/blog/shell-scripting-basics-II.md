@@ -10,10 +10,7 @@ ogImage: /assets/blog/shell-scripting-basics-II.webp
 tags:
   - shell
   - bash
-description:
-  Part II - Shell scripting is the code that is designed to run in the Unix shell.
-  This means that you can write these generic pieces of instructions and execute
-  them directly from the shell on Linux and MacOS.
+description: "Part II of a beginner's guide to shell scripting: referencing the script itself, declaring arrays and until loops."
 conicalUrl: https://dev.to/abdadeel/shell-scripting-basics-beginners-guide-part-ii-4cfo
 ---
 
@@ -23,9 +20,9 @@ conicalUrl: https://dev.to/abdadeel/shell-scripting-basics-beginners-guide-part-
 
 ## Introduction
 
-In my [last post](https://abdadeel.com/posts/shell-scripting-basics) about shell scripting, I talked about the basics of shell scripting. In this article, I am going to discuss some unfamous commands/uses of shell scripting extending the previous ones.
+In my [last post](/posts/shell-scripting-basics/) about shell scripting, I talked about the basics of shell scripting. In this article, I am going to discuss some unfamous commands/uses of shell scripting extending the previous ones.
 
-If you're a complete beginner to shell scripting, you should still be able to get everything in this article but it is recommended that you first read [this](https://abdadeel.com/posts/shell-scripting-basics) and join me back here. I'll be waiting.
+If you're a complete beginner to shell scripting, you should still be able to get everything in this article but it is recommended that you first read [this](/posts/shell-scripting-basics/) and join me back here. I'll be waiting.
 
 ![waiting](https://media.giphy.com/media/QBd2kLB5qDmysEXre9/giphy.gif)
 

@@ -14,7 +14,7 @@ const { posts, dateFormat } = Astro.props;
 <ul>
   {posts.map(({ id, data }) => (
     <li>
-      <a href={`/posts/${id}`}>
+      <a href={`/posts/${id}/`}>
         <span class="title" transition:name={slugifyStr(data.title)}>
           {data.title}
         </span>

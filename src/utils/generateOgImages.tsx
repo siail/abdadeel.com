@@ -34,6 +34,10 @@ export async function generateOgImageForPost(post: CollectionEntry<"blog">) {
 }
 
 export async function generateOgImageForSite() {
-  const svg = await satori(siteOgImage(), options);
+  const picture = await readFile("src/assets/art/night-drive.png", "base64");
+  const svg = await satori(
+    siteOgImage(`data:image/png;base64,${picture}`),
+    options
+  );
   return svgBufferToPngBuffer(svg);
 }

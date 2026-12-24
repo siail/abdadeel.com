@@ -3,27 +3,28 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
+import NightDrive from "@components/art/NightDrive.astro";
 import PostRows from "@components/PostRows.astro";
 import ProjectList from "@components/ProjectList.astro";
 import getSortedPosts from "@utils/getSortedPosts";
-import { PROJECTS, WORK_AREAS } from "../work";
+import { homeSchema } from "@utils/structuredData";
+import { PROJECTS } from "../work";
 
 const posts = getSortedPosts(await getCollection("blog"));
 ---
 
-<Layout>
+<Layout schema={homeSchema()} wide>
   <Header />
   <main id="main-content" class="site-container">
     <section class="intro">
       <h1>Abdullah Adeel</h1>
       <p>
-        I'm a software engineer in Germany. I build software for live broadcast
-        graphics, from the interface an operator clicks to the Rust services
-        behind it, and I write about what I learn along the way.
+        I just love solving problems with software. I write here about what I
+        learn along the way.
       </p>
       <div>
-        <a href="/work" class="button-primary">
-          See my work
+        <a href="/posts/" class="button-primary">
+          Read my posts
         </a>
         <a href="https://github.com/siail" class="button-outline">
           GitHub
@@ -37,10 +38,14 @@ const posts = getSortedPosts(await getCollection("blog"));
       </div>
     </section>
 
+    <div class="picture">
+      <NightDrive />
+    </div>
+
     <section aria-labelledby="writing">
       <div class="head">
         <h2 id="writing">Writing</h2>
-        <a href="/posts">All {posts.length} posts</a>
+        <a href="/posts/">All {posts.length} posts</a>
       </div>
       <PostRows
         posts={posts.slice(0, 6)}
@@ -48,27 +53,9 @@ const posts = getSortedPosts(await getCollection("blog"));
       />
     </section>
 
-    <section aria-labelledby="work">
-      <div class="head">
-        <h2 id="work">Work</h2>
-        <a href="/work">More about my work</a>
-      </div>
-      <ul class="areas">
-        {WORK_AREAS.map(({ title, summary }) => (
-          <li>
-            <h3>{title}</h3>
-            <p>{summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <section aria-labelledby="open-source">
-      <div class="head">
-        <h2 id="open-source">Open source</h2>
-        <a href="/work#open-source">All projects</a>
-      </div>
-      <ProjectList projects={PROJECTS.slice(0, 4)} />
+      <h2 id="open-source">Open source</h2>
+      <ProjectList projects={PROJECTS} />
     </section>
   </main>
   <Footer />
@@ -78,7 +65,25 @@ const posts = getSortedPosts(await getCollection("blog"));
   @reference "../styles/base.css";
 
   main {
-    @apply flex-1 space-y-16 pt-12 pb-20 sm:space-y-20 sm:pt-20 sm:pb-28;
+    @apply grid flex-1 content-start gap-y-16 pt-12 pb-20 sm:gap-y-20 sm:pt-20 sm:pb-28;
+  }
+
+  @media (min-width: 72rem) {
+    main {
+      @apply grid-cols-[minmax(0,1fr)_26rem] gap-x-20 pt-12;
+    }
+
+    section {
+      grid-column: 1;
+    }
+
+    .intro {
+      @apply pt-8;
+    }
+
+    .picture {
+      @apply sticky top-8 col-start-2 row-span-3 row-start-1 self-start;
+    }
   }
 
   h1 {
@@ -97,23 +102,15 @@ const posts = getSortedPosts(await getCollection("blog"));
     @apply mb-3 flex items-baseline justify-between gap-6;
   }
 
+  .head h2 {
+    @apply mb-0;
+  }
+
   h2 {
-    @apply text-lg font-semibold tracking-tight;
+    @apply mb-4 text-lg font-semibold tracking-tight;
   }
 
   .head a {
     @apply py-2 text-sm text-muted-foreground transition-colors hover:text-foreground;
-  }
-
-  .areas {
-    @apply grid gap-x-8 gap-y-6 sm:grid-cols-2;
-  }
-
-  h3 {
-    @apply font-medium;
-  }
-
-  .areas p {
-    @apply mt-1 text-sm leading-6 text-muted-foreground;
   }
 </style>

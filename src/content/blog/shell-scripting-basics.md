@@ -10,10 +10,7 @@ ogImage: /assets/blog/shell-scripting-basics.webp
 tags:
   - shell
   - bash
-description:
-  Shell scripting is the code that is designed to run in the Unix shell.
-  This means that you can write these generic pieces of instructions and execute
-  them directly from the shell on Linux and MacOS.
+description: A beginner's guide to shell scripting on Linux and macOS, with conditionals, operators, case statements, loops and functions.
 conicalUrl: https://dev.to/abdadeel/shell-scripting-basics-beginners-guide-1h2b
 ---
 
@@ -38,7 +35,7 @@ Before you start executing the bash files, you might need to give the file prope
 chmod +x ./myscript.sh
 ```
 
-![image.png](https://cdn.hashnode.com/res/hashnode/image/upload/v1635001682266/WqLxBZspT.png)
+![Making a script executable with chmod +x ./myscript.sh](https://cdn.hashnode.com/res/hashnode/image/upload/v1635001682266/WqLxBZspT.png)
 
 ## Log the `Hello World 🙂`
 

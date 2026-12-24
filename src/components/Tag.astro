@@ -8,7 +8,7 @@ const { name, count } = Astro.props;
 ---
 
 <li>
-  <a href={`/tags/${name}`} class="button-outline">
+  <a href={`/tags/${name}/`} class="button-outline">
     {name}
     {count !== undefined && <span aria-label={`${count} posts`}>{count}</span>}
   </a>

@@ -4,6 +4,10 @@
 @plugin "@tailwindcss/typography";
 
 /* Token names follow shadcn/ui, so its components and themes drop in as they are. */
+:root {
+  --frame: 45rem;
+}
+
 :root,
 html[data-theme="light"] {
   color-scheme: light;
@@ -52,7 +56,7 @@ html[data-theme="dark"] {
 }
 
 @utility site-container {
-  @apply mx-auto w-full max-w-[45rem] px-5 sm:px-6;
+  @apply mx-auto w-full max-w-(--frame) px-5 sm:px-6;
 }
 
 @utility text-link {
@@ -108,6 +112,12 @@ html[data-theme="dark"] {
 
   button {
     @apply cursor-pointer;
+  }
+
+  @media (min-width: 72rem) {
+    body.wide {
+      --frame: 72rem;
+    }
   }
 
   :focus-visible {

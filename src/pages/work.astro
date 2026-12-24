@@ -4,18 +4,17 @@ import Layout from "@layouts/Layout.astro";
 import Main from "@layouts/Main.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import ProjectList from "@components/ProjectList.astro";
-import { PROJECTS, WORK_AREAS } from "../work";
+import { WORK_AREAS } from "../work";
 ---
 
 <Layout
-  title={`Work | ${SITE.title}`}
-  description="What Abdullah Adeel works on: live broadcast graphics, Rust services and open source tools."
+  title={`Work | ${SITE.author}`}
+  description="Abdullah Adeel's day job: interfaces, services and tests for live broadcast graphics, built with TypeScript, React and Rust."
 >
   <Header activeNav="work" />
   <Main
     pageTitle="Work"
-    pageDesc="My day job is software for live broadcast graphics. This is what I spent the second half of 2026 on, and what I've published on the side."
+    pageDesc="I'm a software engineer, and my day job is software for live broadcast graphics. These are the parts I work on."
   >
     {WORK_AREAS.map(({ title, summary, detail, stack }) => (
       <section class="area">
@@ -29,11 +28,6 @@ import { PROJECTS, WORK_AREAS } from "../work";
         </ul>
       </section>
     ))}
-
-    <section class="projects">
-      <h2 id="open-source">Open source</h2>
-      <ProjectList projects={PROJECTS} />
-    </section>
   </Main>
   <Footer />
 </Layout>
@@ -59,13 +53,5 @@ import { PROJECTS, WORK_AREAS } from "../work";
 
   .area ul {
     @apply mt-4 flex flex-wrap gap-1.5;
-  }
-
-  .projects {
-    @apply border-t pt-8;
-  }
-
-  .projects h2 {
-    @apply mb-5;
   }
 </style>

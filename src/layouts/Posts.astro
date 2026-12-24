@@ -14,17 +14,20 @@ export interface Props {
 const { posts } = Astro.props;
 ---
 
-<Layout title={`Writing | ${SITE.title}`}>
+<Layout
+  title={`Writing | ${SITE.author}`}
+  description="Articles by Abdullah Adeel on JavaScript, React, Django, FastAPI, Go, Elixir and shell scripting, going back to 2021."
+>
   <Header activeNav="posts" />
   <Main
     pageTitle="Writing"
     pageDesc="Notes on languages, runtimes and the systems I build with them, going back to 2021."
   >
     <div class="mb-10 flex flex-wrap gap-2">
-      <a href="/search" class="button-outline">
+      <a href="/search/" class="button-outline">
         Search
       </a>
-      <a href="/tags" class="button-outline">
+      <a href="/tags/" class="button-outline">
         Browse by tag
       </a>
     </div>

@@ -12,7 +12,7 @@ tags:
   - python
   - nextjs
   - firebase
-description: In this article, I'll show you how you can add any sort of real-time functionality to your Django application while keeping the complexity and time to implementation minimal.
+description: How to send real-time notifications from a Django app with Firebase Firestore, including authentication and security rules.
 conicalUrl: https://dev.to/abdadeel/using-firebase-to-send-real-time-notifications-in-django-apps-121h
 ---
 
@@ -68,7 +68,7 @@ Here I assume that you have a firebase account which you do if you have a google
 
 To communicate with firebase through admin SDK, you need service account credentials. To generate service account creds, go to the **Service account** in your firebase project console. Make sure you have selected the right project. Follow the following 👇
 
-![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/zqqzcc0rdujqik1fane2.png)
+![Generating a private key under Project settings, Service accounts in the Firebase console](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/zqqzcc0rdujqik1fane2.png)
 
 On success, you will have a `.json` file downloaded. Let's rename that file to `credentials.json` . Make sure to keep this file safe since the credentials in this file allow access to all firebase resources.
 
@@ -146,7 +146,7 @@ Here I am loading the `GOOGLE_APPLICATION_CRENDITALS` which is the path to the `
 - `send_notification_to_user` method is used to send notifications by creating a new document in the firestore in a specific collection identified as `app-notifications/{user_id}/user-notifications` . The store structure is specifically chosen as it allows for the creation of security rules on this collection and only allows the user `user_id` to access the `user-notifications` collection.
   Here is the simplified flow.
 
-![Image description](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/v5ff388kfaiqh8w25qth.png)
+![Diagram of the Django server writing a notification to Firestore, where the user's client is subscribed](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/v5ff388kfaiqh8w25qth.png)
 
 Here is the firestore rule definition if you're interested.
 
