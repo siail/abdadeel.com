@@ -1,11 +1,13 @@
 ---
 import { SITE } from "@config";
-import DeskAtNight from "@components/art/DeskAtNight.astro";
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
+import { Image } from "astro:assets";
+import alpineNight from "@assets/art/alpine-night.png";
+import deepSpace from "@assets/art/deep-space.png";
+import desk from "@assets/art/writing-desk.png";
 import { aboutSchema } from "@utils/structuredData";
 import Layout from "./Layout.astro";
-import Main from "./Main.astro";
 
 export interface Props {
   frontmatter: {
@@ -15,21 +17,239 @@ export interface Props {
 }
 
 const { frontmatter } = Astro.props;
+const picture = {
+  widths: [360, 540, 720, 887],
+  sizes: "(min-width: 72rem) 525px, (min-width: 48rem) 45vw, 360px",
+  quality: 84,
+  loading: "eager" as const,
+};
 ---
 
 <Layout
   title={`${frontmatter.title} | ${SITE.author}`}
   description={frontmatter.description}
   schema={aboutSchema()}
+  wide
 >
   <Header activeNav="about" />
-  <Main pageTitle={frontmatter.title}>
-    <div class="mb-10">
-      <DeskAtNight />
-    </div>
-    <div class="prose">
+  <main id="main-content" class="site-container about">
+    <article class="prose">
+      <h1 class="sr-only">{frontmatter.title}</h1>
       <slot />
+    </article>
+    <div
+      class="landscape"
+      role="img"
+      aria-label="A red sports car and a plane on a writing desk come to life on an Alpine road and in the sky. Above them, a ringed planet and a glowing black hole."
+    >
+      <div class="window">
+        <div class="sky">
+          <Image src={deepSpace} alt="" {...picture} />
+          <Image src={alpineNight} alt="" {...picture} fetchpriority="high" />
+        </div>
+        <Image class="desk" src={desk} alt="" {...picture} />
+      </div>
     </div>
-  </Main>
+  </main>
   <Footer />
 </Layout>
+
+<style>
+  :global(html:has(.about)) {
+    color-scheme: dark;
+    --background: #000;
+    --foreground: #faf8f4;
+    --muted: #202020;
+    --muted-foreground: #b6b5ba;
+    --border: #282828;
+    --ring: #ff955d;
+  }
+  :global(body:has(.about) #theme-btn) {
+    display: none;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 5%;
+    flex: 1;
+    padding-block: 1rem 3rem;
+  }
+  .prose {
+    max-width: 30rem;
+    margin-inline: auto;
+    color: #cecac7;
+    font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .prose :global(p:first-of-type) {
+    font-size: clamp(2rem, 3.55vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    color: var(--foreground);
+    margin: 0 0 2rem;
+  }
+  @media (min-width: 48rem) {
+    :global(body.wide:has(.about)) {
+      --frame: 72rem;
+    }
+  }
+  @media (width < 48rem) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .landscape {
+    background: #000;
+  }
+  .window {
+    position: relative;
+    margin-inline: auto;
+    overflow: hidden;
+    width: min(100%, 38svh, 22.5rem);
+    mask-image:
+      linear-gradient(transparent, black 7%, black 93%, transparent),
+      linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+    mask-composite: intersect;
+  }
+  .window img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .desk {
+    mask-image: linear-gradient(transparent, black 14%);
+  }
+
+  /* The desk hides the real car at first, then frames the sky on the return. */
+  @keyframes desk {
+    0%,
+    23% {
+      transform: translateY(0);
+    }
+    39%,
+    80% {
+      transform: translateY(102%);
+    }
+    97%,
+    100% {
+      transform: translateY(22%);
+    }
+  }
+  @keyframes ascent {
+    0%,
+    36% {
+      transform: translateY(-60%);
+    }
+    45% {
+      transform: translateY(-56%);
+    }
+    73% {
+      transform: translateY(-6%);
+    }
+    82%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @supports (animation-timeline: scroll(root)) {
+    @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+      .about {
+        align-items: start;
+        padding-block: 0 5rem;
+      }
+      .prose {
+        padding-block: 27svh 31svh;
+        font-size: clamp(1.25rem, 1.85vw, 1.6rem);
+        letter-spacing: -0.02em;
+        line-height: 1.55;
+      }
+      .prose :global(p) {
+        margin: 0;
+      }
+      .prose :global(p:nth-of-type(n + 3)) {
+        margin-top: 50svh;
+      }
+      .prose :global(p:nth-of-type(2)) {
+        position: relative;
+      }
+      .prose :global(p:nth-of-type(2))::after {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 2.5rem);
+        content: "↓";
+        font-weight: 300;
+        color: var(--ring);
+      }
+      .prose :global(em) {
+        color: #ffba89;
+      }
+      .landscape {
+        position: sticky;
+        top: 5rem;
+        height: calc(100svh - 10rem);
+        display: grid;
+        place-items: center;
+      }
+      .window {
+        width: min(100%, 64svh, (100svh - 10rem) * 5 / 6);
+        aspect-ratio: 5/6;
+      }
+      .desk {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background: black;
+        padding-bottom: 15%;
+        animation-name: desk;
+        animation-timing-function: ease-in-out;
+      }
+      .sky {
+        animation-name: ascent;
+        animation-timing-function: linear;
+      }
+      .sky,
+      .desk {
+        /* Longhands keep the production minifier from folding the timeline into the shorthand. */
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+      }
+      @media (width < 48rem) {
+        .about {
+          --height: min(43svh, 28rem, 100svh - 20rem);
+          grid-template-rows: var(--height) auto;
+          gap: 0;
+          padding-bottom: 0;
+        }
+        .landscape {
+          grid-row: 1;
+          top: 0;
+          height: var(--height);
+          z-index: 1;
+          box-shadow: 0 0.5rem 1rem #000;
+        }
+        .window {
+          width: min(100%, var(--height) * 5 / 6);
+        }
+        .prose {
+          padding-block: 10svh clamp(1rem, 55svh - 18rem, 14svh + 2rem);
+          font-size: 1.15rem;
+        }
+        .prose :global(p:nth-of-type(n + 3)) {
+          margin-top: 27svh;
+        }
+        .prose :global(p:nth-of-type(2))::after {
+          top: calc(100% + 1rem);
+        }
+        .prose :global(a) {
+          scroll-margin-block-start: calc(var(--height) + 1rem);
+        }
+      }
+    }
+  }
+</style>

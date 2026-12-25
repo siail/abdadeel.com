@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import { SITE, SOCIALS } from "@config";
 import getSortedPosts from "@utils/getSortedPosts";
 import { absolute, withAbsoluteLinks } from "@utils/postMarkdown";
-import { WORK_AREAS } from "../work";
 import { rawContent } from "./about.md";
 
 /** Site index for language models, in the format described at llmstxt.org. */
@@ -27,10 +26,6 @@ ${posts
       `- [${data.title}](${absolute(`/posts/${id}.md`)}): ${data.description.trim()} (${data.pubDatetime.getUTCFullYear()})`
   )
   .join("\n")}
-
-## Work
-
-${WORK_AREAS.map(({ title, summary }) => `- ${title}: ${summary}`).join("\n")}
 
 ## Profiles
 

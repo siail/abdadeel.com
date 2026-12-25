@@ -3,14 +3,13 @@ import { SITE } from "@config";
 import Mark from "./Mark.astro";
 
 export interface Props {
-  activeNav?: "posts" | "work" | "tags" | "about" | "search";
+  activeNav?: "posts" | "tags" | "about" | "search";
 }
 
 const { activeNav } = Astro.props;
 
 const links = [
   { id: "posts", href: "/posts/", label: "Writing" },
-  { id: "work", href: "/work/", label: "Work" },
   { id: "about", href: "/about/", label: "About" },
 ];
 ---
