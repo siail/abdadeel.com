@@ -1,0 +1,18 @@
+---
+import { MARK_PATH } from "@assets/mark";
+---
+
+<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="15"></rect>
+  <path transform="translate(5.6 7) scale(.825)" d={MARK_PATH}></path>
+</svg>
+
+<style>
+  rect {
+    fill: var(--foreground);
+  }
+
+  path {
+    fill: var(--background);
+  }
+</style>

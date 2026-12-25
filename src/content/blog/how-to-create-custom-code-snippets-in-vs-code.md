@@ -180,4 +180,4 @@ Here is our example modified to by default use the filename instead of `MyCompon
 
 With that, this article concludes. If you want to get full insights on whats possible with snippets, you can visit docs here https://code.visualstudio.com/docs/editor/userdefinedsnippets.
 
-Follow me on twitter [@abdadeel\_](https://twitter.com/abdadeel_) for more web dev and software engineering content. Thanks!
+Follow me on Twitter [@xsiail](https://x.com/xsiail) for more web dev and software engineering content. Thanks!

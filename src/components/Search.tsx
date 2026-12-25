@@ -20,12 +20,12 @@ interface SearchResult {
 }
 
 const SUGGESTED_QUERIES = [
-  "javascript",
+  "python",
+  "typescript",
   "react",
   "golang",
   "django",
   "elixir",
-  "shell",
 ];
 
 export default function SearchBar({ searchList }: Props) {
@@ -85,28 +85,26 @@ export default function SearchBar({ searchList }: Props) {
 
   return (
     <div>
-      <label className="relative block max-w-2xl">
-        <span className="sr-only">Search articles</span>
-        <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-skin-muted">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-        </span>
+      <div className="relative">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-3.5 left-3.5 text-muted-foreground"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
         <input
-          className="block w-full rounded-xl border border-skin-line-strong bg-skin-elevated py-3.5 pr-16 pl-11 text-base text-skin-base placeholder:text-skin-muted focus:border-skin-accent focus:outline-none"
-          placeholder="Search by title, topic, or technology"
+          className="block h-11 w-full rounded-lg border border-input bg-background pr-16 pl-10 text-base placeholder:text-muted-foreground focus-visible:rounded-lg focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          placeholder="Title, topic or technology"
+          aria-label="Search articles"
           type="search"
           name="search"
           value={inputVal}
@@ -122,54 +120,51 @@ export default function SearchBar({ searchList }: Props) {
               setInputVal("");
               inputRef.current?.focus();
             }}
-            className="absolute inset-y-0 right-0 flex items-center px-4 text-sm font-medium text-skin-muted hover:text-skin-base"
+            className="absolute inset-y-0 right-0 px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Clear
           </button>
         )}
-      </label>
+      </div>
 
       {!hasQuery && (
-        <div className="mt-6">
-          <p className="text-sm text-skin-muted">Try searching for a topic:</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {SUGGESTED_QUERIES.map(term => (
-              <button
-                key={term}
-                type="button"
-                onClick={() => {
-                  setInputVal(term);
-                  inputRef.current?.focus();
-                }}
-                className="rounded-md border border-skin-line bg-skin-surface px-3 py-1.5 text-sm font-medium text-skin-base transition-colors duration-150 hover:border-skin-accent hover:text-skin-accent"
-              >
-                {term}
-              </button>
-            ))}
-          </div>
+        <div className="mt-4 flex flex-wrap gap-2" aria-label="Suggestions">
+          {SUGGESTED_QUERIES.map(term => (
+            <button
+              key={term}
+              type="button"
+              onClick={() => {
+                setInputVal(term);
+                inputRef.current?.focus();
+              }}
+              className="button-outline"
+            >
+              {term}
+            </button>
+          ))}
         </div>
       )}
 
-      {hasQuery && (
-        <div className="mt-8">
-          <p className="text-sm text-skin-muted">
-            {resultCount === 0
-              ? `No articles match "${query}". Try a broader term like JavaScript, Django, or Go.`
-              : `${resultCount} ${resultCount === 1 ? "article matches" : "articles match"} "${query}".`}
-          </p>
+      <p
+        role="status"
+        className="mt-6 text-sm text-muted-foreground empty:hidden"
+      >
+        {hasQuery &&
+          (resultCount === 0
+            ? `No articles match "${query}". Try a broader term like JavaScript, Django or Go.`
+            : `${resultCount} ${resultCount === 1 ? "article matches" : "articles match"} "${query}"`)}
+      </p>
 
-          {resultCount > 0 && (
-            <ul className="mt-4 border-t border-skin-line">
-              {searchResults?.map(({ item, refIndex }) => (
-                <Card
-                  href={`/posts/${item.slug}`}
-                  frontmatter={item.data}
-                  key={`${refIndex}-${item.slug}`}
-                />
-              ))}
-            </ul>
-          )}
-        </div>
+      {hasQuery && resultCount > 0 && (
+        <ul className="mt-3 space-y-1">
+          {searchResults?.map(({ item, refIndex }) => (
+            <Card
+              href={`/posts/${item.slug}/`}
+              frontmatter={item.data}
+              key={`${refIndex}-${item.slug}`}
+            />
+          ))}
+        </ul>
       )}
     </div>
   );

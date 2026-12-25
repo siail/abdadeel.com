@@ -1,45 +1,23 @@
 ---
 export interface Props {
   name: string;
-  size?: "sm" | "lg";
   count?: number;
 }
 
-const { name, size = "sm", count } = Astro.props;
-const label = name.toLowerCase();
+const { name, count } = Astro.props;
 ---
 
-<li class="inline-block">
-  <a
-    href={`/tags/${label}`}
-    transition:name={label}
-    class={`tag-pill ${size === "lg" ? "tag-pill-lg" : "tag-pill-sm"}`}
-  >
-    <span>{label}</span>
-    {typeof count === "number" && (
-      <span class="tag-count" aria-label={`${count} posts`}>
-        {count}
-      </span>
-    )}
+<li>
+  <a href={`/tags/${name}/`} class="button-outline">
+    {name}
+    {count !== undefined && <span aria-label={`${count} posts`}>{count}</span>}
   </a>
 </li>
 
 <style>
   @reference "../styles/base.css";
 
-  .tag-pill {
-    @apply inline-flex items-center gap-2 rounded-md border border-skin-line bg-skin-surface font-medium text-skin-base transition-colors duration-150 hover:border-skin-accent hover:text-skin-accent;
-  }
-
-  .tag-pill-sm {
-    @apply px-2.5 py-1 text-xs;
-  }
-
-  .tag-pill-lg {
-    @apply px-3.5 py-2 text-sm;
-  }
-
-  .tag-count {
-    @apply text-xs font-normal text-skin-muted tabular-nums;
+  span {
+    @apply ml-2 font-normal text-muted-foreground tabular-nums;
   }
 </style>

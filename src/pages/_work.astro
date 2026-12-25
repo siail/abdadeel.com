@@ -1,0 +1,57 @@
+---
+import { SITE } from "@config";
+import Layout from "@layouts/Layout.astro";
+import Main from "@layouts/Main.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { WORK_AREAS } from "../work";
+---
+
+<Layout
+  title={`Work | ${SITE.author}`}
+  description="Abdullah Adeel's day job: interfaces, services and tests for live broadcast graphics, built with TypeScript, React and Rust."
+>
+  <Header />
+  <Main
+    pageTitle="Work"
+    pageDesc="I'm a software engineer, and my day job is software for live broadcast graphics. These are the parts I work on."
+  >
+    {WORK_AREAS.map(({ title, summary, detail, stack }) => (
+      <section class="area">
+        <h2>{title}</h2>
+        <p class="summary">{summary}</p>
+        <p>{detail}</p>
+        <ul aria-label="Built with">
+          {stack.map(item => (
+            <li class="badge">{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </Main>
+  <Footer />
+</Layout>
+
+<style>
+  @reference "../styles/base.css";
+
+  .area {
+    @apply border-t py-8;
+  }
+
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .area p {
+    @apply mt-2 leading-7 text-pretty text-muted-foreground;
+  }
+
+  .area .summary {
+    @apply text-foreground;
+  }
+
+  .area ul {
+    @apply mt-4 flex flex-wrap gap-1.5;
+  }
+</style>

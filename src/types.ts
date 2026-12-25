@@ -5,7 +5,6 @@ export type Site = {
   title: string;
   ogImage?: string;
   lightAndDarkMode: boolean;
-  postPerPage: number;
 };
 
 export type SocialObjects = {
@@ -14,10 +13,6 @@ export type SocialObjects = {
   active: boolean;
   linkTitle: string;
 }[];
-
-export type SocialIcons = {
-  [social in SocialMedia]: string;
-};
 
 export type SocialMedia =
   | "Github"

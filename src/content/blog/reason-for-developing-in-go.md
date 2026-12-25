@@ -9,7 +9,7 @@ draft: false
 ogImage: /assets/blog/reason-for-developing-in-go.png
 tags:
   - golang
-description: GO is like a hot kid in the market with all the latest features needs to face modern problems in almost every field. The main reason is that GO is a comparatively new language. Programming languages like C & C++ which was developed in 90s could not quite evolve with the modern complexities of the systems. GO solves all of the same problems with much simpler syntax ( which mean less development time) with almost the same performance which leads to the next point.
+description: Why Go is worth learning. It is a young language with a simple syntax, performance close to C and C++, and features made for modern systems.
 conicalUrl: https://dev.to/abdadeel/reason-for-developing-in-go-5g0c
 ---
 
@@ -24,7 +24,7 @@ GO also know as [golang](https://golang.org/) is a statically typed and compiled
 Whoops! Let's look at some technical words from the above paragraph and explain them a little bit 😸
 
 <div align="center">
-  <img src="https://media.giphy.com/media/hLE84j8EJwMT2aNHHp/giphy.gif">
+  <img src="https://media.giphy.com/media/hLE84j8EJwMT2aNHHp/giphy.gif" alt="">
 </div>
 
 ## Statically Typed

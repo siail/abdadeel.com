@@ -1,89 +1,97 @@
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Token names follow shadcn/ui, so its components and themes drop in as they are. */
+:root {
+  --frame: 45rem;
+}
+
 :root,
 html[data-theme="light"] {
-  --fill: #f5f7fc;
-  --surface: #eaeff9;
-  --surface-elevated: #ffffff;
-  --text-base: #171c2e;
-  --text-muted: #4f5973;
-  --accent: #3b46b8;
-  --accent-hover: #2c3596;
-  --iris: #b84292;
-  --border: #d5ddf0;
-  --border-strong: #b4c0df;
-  --card: #eaeff9;
-  --card-muted: #dce4f5;
-  --code-bg: #15192b;
-  --code-border: #262e4d;
-  --inline-code-bg: #e7ecf8;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --card: #ffffff;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #a3a3a3;
+  --code: #fafafa;
 }
 
 html[data-theme="dark"] {
-  --fill: #111524;
-  --surface: #181e33;
-  --surface-elevated: #1e2640;
-  --text-base: #eaf0fb;
-  --text-muted: #9aa6c7;
-  --accent: #8c9eff;
-  --accent-hover: #aebcff;
-  --iris: #ef9ee8;
-  --border: #27304f;
-  --border-strong: #3b4770;
-  --card: #181e33;
-  --card-muted: #242d4c;
-  --code-bg: #0c0f1b;
-  --code-border: #252e4c;
-  --inline-code-bg: #202845;
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --card: #121212;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --border: #262626;
+  --input: #404040;
+  --ring: #737373;
+  --code: #121212;
 }
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
-  --color-skin-fill: var(--fill);
-  --color-skin-surface: var(--surface);
-  --color-skin-elevated: var(--surface-elevated);
-  --color-skin-base: var(--text-base);
-  --color-skin-muted: var(--text-muted);
-  --color-skin-accent: var(--accent);
-  --color-skin-accent-hover: var(--accent-hover);
-  --color-skin-iris: var(--iris);
-  --color-skin-line: var(--border);
-  --color-skin-line-strong: var(--border-strong);
-  --color-skin-inverted: var(--fill);
-  --color-skin-card: var(--card);
-  --color-skin-card-muted: var(--card-muted);
-}
-
-@utility focus-outline {
-  @apply rounded-sm outline-offset-3 outline-skin-accent focus-visible:no-underline focus-visible:outline-2;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
 @utility site-container {
-  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-(--frame) px-5 sm:px-6;
 }
 
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@utility text-link {
+  @apply font-medium text-foreground underline decoration-ring underline-offset-4 hover:decoration-foreground;
+}
+
+@utility button {
+  @apply inline-flex h-11 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors sm:h-9;
+}
+
+@utility button-primary {
+  @apply button bg-primary text-primary-foreground hover:bg-primary/85;
+}
+
+@utility button-outline {
+  @apply button border border-border bg-background text-foreground hover:bg-muted;
+}
+
+@utility button-icon {
+  @apply inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:size-9;
+}
+
+@utility badge {
+  @apply inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground;
 }
 
 @layer base {
+  * {
+    @apply border-border;
+  }
+
   html {
     scroll-behavior: smooth;
-    overflow-y: scroll;
-    background-color: var(--fill);
-    color: var(--text-base);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scrollbar-gutter: stable;
+    background-color: var(--background);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -99,254 +107,197 @@ html[data-theme="dark"] {
   }
 
   body {
-    @apply flex min-h-[100svh] flex-col bg-skin-fill font-sans text-base leading-relaxed text-skin-base selection:bg-skin-accent/20 selection:text-skin-base;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-  }
-
-  a {
-    @apply focus-outline transition-colors duration-150;
+    @apply flex min-h-svh flex-col bg-background font-sans text-base text-foreground selection:bg-primary selection:text-primary-foreground;
   }
 
   button {
-    @apply cursor-pointer focus-outline;
+    @apply cursor-pointer;
+  }
+
+  @media (min-width: 72rem) {
+    body.wide {
+      --frame: 72rem;
+    }
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-foreground;
   }
 
   svg.icon-tabler {
-    @apply inline-block h-6 w-6 fill-transparent stroke-current stroke-[1.75];
-  }
-
-  /* ===== Article & Page Prose ===== */
-  .prose {
-    --tw-prose-body: var(--text-base);
-    --tw-prose-headings: var(--text-base);
-    --tw-prose-lead: var(--text-muted);
-    --tw-prose-links: var(--accent);
-    --tw-prose-bold: var(--text-base);
-    --tw-prose-counters: var(--text-muted);
-    --tw-prose-bullets: var(--accent);
-    --tw-prose-hr: var(--border);
-    --tw-prose-quotes: var(--text-base);
-    --tw-prose-quote-borders: var(--accent);
-    --tw-prose-captions: var(--text-muted);
-    --tw-prose-code: var(--text-base);
-    --tw-prose-th-borders: var(--border-strong);
-    --tw-prose-td-borders: var(--border);
-
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    max-width: 68ch;
-  }
-
-  .prose :where(h1, h2, h3, h4) {
-    font-family: var(--font-display);
-    letter-spacing: -0.022em;
-    font-weight: 700;
-    scroll-margin-top: 2rem;
-  }
-
-  .prose :where(h2) {
-    margin-top: 2.25em;
-    margin-bottom: 0.75em;
-    font-size: 1.625rem;
-    line-height: 1.25;
-  }
-
-  .prose :where(h3) {
-    margin-top: 1.8em;
-    margin-bottom: 0.6em;
-    font-size: 1.25rem;
-    line-height: 1.35;
-    font-style: normal;
-  }
-
-  .prose :where(p, li) {
-    color: var(--text-base);
-  }
-
-  .prose :where(a) {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1.5px;
-    overflow-wrap: break-word;
-    transition:
-      color 150ms ease,
-      text-decoration-color 150ms ease;
-  }
-
-  .prose :where(a):hover {
-    color: var(--accent-hover);
-    text-decoration-color: var(--accent-hover);
-  }
-
-  .prose :where(blockquote) {
-    border-left: 3px solid var(--accent);
-    background-color: var(--surface);
-    padding: 0.85rem 1.25rem;
-    border-radius: 0 0.5rem 0.5rem 0;
-    font-style: normal;
-  }
-
-  .prose :where(blockquote p:first-of-type)::before,
-  .prose :where(blockquote p:last-of-type)::after {
-    content: none;
-  }
-
-  .prose :where(code):not(:where(pre code)) {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    font-weight: 500;
-    background-color: var(--inline-code-bg);
-    color: var(--text-base);
-    padding: 0.15em 0.42em;
-    border-radius: 0.35rem;
-    border: 1px solid var(--border);
-  }
-
-  .prose :where(code):not(:where(pre code))::before,
-  .prose :where(code):not(:where(pre code))::after {
-    content: none;
-  }
-
-  .prose :where(pre) {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    line-height: 1.65;
-    background-color: var(--code-bg) !important;
-    border: 1px solid var(--code-border);
-    border-radius: 0.75rem;
-    padding: 1.15rem 1.25rem;
-    overflow-x: auto;
-    margin-block: 1.65rem;
-  }
-
-  .prose :where(pre code) {
-    font-family: inherit;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    color: unset;
-    white-space: pre;
-  }
-
-  .prose :where(img) {
-    border-radius: 0.75rem;
-    border: 1px solid var(--border);
-    margin-inline: auto;
-    margin-block: 1.75rem;
-  }
-
-  .prose :where(hr) {
-    border-color: var(--border);
-    margin-block: 2.5rem;
-  }
-
-  .prose :where(table) {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-  }
-
-  .prose :where(th) {
-    background-color: var(--surface);
-    font-weight: 600;
-    text-align: left;
-    padding: 0.6rem 0.85rem;
-    border: 1px solid var(--border);
-  }
-
-  .prose :where(td) {
-    padding: 0.6rem 0.85rem;
-    border: 1px solid var(--border);
-  }
-
-  .prose :where(ul) {
-    overflow-x: clip;
-  }
-
-  .prose h2#table-of-contents {
-    display: none;
-  }
-
-  .prose h2#table-of-contents + p {
-    display: none;
-  }
-
-  .prose details {
-    margin-block: 1.5rem 2rem;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background-color: var(--surface);
-    padding: 0.85rem 1.15rem;
-    color: var(--text-base);
-  }
-
-  .prose summary {
-    @apply cursor-pointer focus-outline font-display text-sm font-semibold text-skin-base select-none;
-    list-style-position: inside;
-  }
-
-  .prose details > p:empty {
-    display: none;
-  }
-
-  .prose details > ul {
-    margin-top: 0.75rem;
-    margin-bottom: 0.25rem;
-    font-size: 0.9375rem;
-  }
-
-  /* ===== Scrollbar ===== */
-  ::-webkit-scrollbar {
-    width: 0.65rem;
-    height: 0.65rem;
-  }
-
-  ::-webkit-scrollbar-track {
-    background-color: var(--fill);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--border-strong);
-    border-radius: 9999px;
-    border: 2px solid var(--fill);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--text-muted);
-  }
-
-  code,
-  blockquote {
-    word-wrap: break-word;
+    @apply inline-block size-6 fill-transparent stroke-current stroke-[1.75];
   }
 }
 
-@layer components {
-  .display-none {
-    @apply hidden;
-  }
+/* Unlayered on purpose: the typography plugin sits in a later layer than base. */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--ring);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
 
-  .hero-enter {
-    animation: hero-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  scroll-margin-top: 2rem;
+}
+
+.prose :where(h1, h2) {
+  margin-block: 3rem 1rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.prose :where(h3) {
+  margin-block: 2.25rem 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.prose :where(a) {
+  font-weight: 500;
+  text-decoration-color: var(--ring);
+  text-underline-offset: 4px;
+}
+
+.prose :where(a):hover {
+  text-decoration-color: currentColor;
+}
+
+.prose :where(blockquote) {
+  font-weight: 400;
+  font-style: normal;
+}
+
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after,
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+
+.prose :where(code):not(:where(pre code)) {
+  border-radius: 0.375rem;
+  background-color: var(--muted);
+  padding: 0.15em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 450;
+}
+
+.prose :where(pre) {
+  --astro-code-background: var(--code);
+  --astro-code-foreground: var(--foreground);
+  --astro-code-token-keyword: var(--foreground);
+  --astro-code-token-function: var(--foreground);
+  --astro-code-token-constant: var(--foreground);
+  --astro-code-token-parameter: var(--foreground);
+  --astro-code-token-link: var(--foreground);
+  --astro-code-token-string: var(--muted-foreground);
+  --astro-code-token-string-expression: var(--muted-foreground);
+  --astro-code-token-punctuation: var(--muted-foreground);
+  --astro-code-token-comment: var(--muted-foreground);
+
+  margin-block: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+/* Without hues, weight and slant carry the syntax. */
+.prose :where(pre span[style*="token-keyword"]) {
+  font-weight: 650;
+}
+
+.prose :where(pre span[style*="token-comment"]) {
+  font-style: italic;
+}
+
+.prose :where(img) {
+  margin-block: 2rem;
+  border-radius: 0.75rem;
+}
+
+.prose :where(hr) {
+  margin-block: 2.5rem;
+}
+
+.prose :where(table) {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+
+.prose :where(th, td) {
+  border-bottom: 1px solid var(--border);
+  padding: 0.625rem 1rem 0.625rem 0;
+}
+
+.prose :where(th) {
+  color: var(--muted-foreground);
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+.prose h2#table-of-contents,
+.prose h2#table-of-contents + p {
+  display: none;
+}
+
+.prose details {
+  margin-block: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.prose summary {
+  @apply cursor-pointer font-medium select-none;
+}
+
+.prose details > p:empty {
+  display: none;
+}
+
+.prose details > ul {
+  margin-block: 0.5rem 0.25rem;
+}
+
+.prose details :where(a) {
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.prose details :where(a):hover {
+  color: var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .hero-enter {
-    animation: none;
   }
 }

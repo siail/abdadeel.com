@@ -1,49 +1,18 @@
 ---
 import Socials from "./Socials.astro";
-
-const currentYear = new Date().getFullYear();
-
-export interface Props {
-  noMarginTop?: boolean;
-}
-
-const { noMarginTop = false } = Astro.props;
 ---
 
-<footer class={`site-footer ${noMarginTop ? "" : "mt-auto"}`}>
-  <div class="site-container">
-    <div class="footer-inner">
-      <div class="footer-meta">
-        <p class="copyright">&copy; {currentYear} Abdullah Adeel</p>
-        <a href="/rss.xml" class="rss-text-link" target="_blank" rel="noopener">
-          RSS feed
-        </a>
-      </div>
-      <Socials />
-    </div>
+<footer class="site-container">
+  <div>
+    <p>&copy; {new Date().getFullYear()} Abdullah Adeel</p>
+    <Socials />
   </div>
 </footer>
 
 <style>
   @reference "../styles/base.css";
 
-  .site-footer {
-    @apply w-full border-t border-skin-line;
-  }
-
-  .footer-inner {
-    @apply flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center;
-  }
-
-  .footer-meta {
-    @apply flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-skin-muted;
-  }
-
-  .copyright {
-    @apply m-0;
-  }
-
-  .rss-text-link {
-    @apply text-skin-muted underline decoration-skin-line-strong underline-offset-4 hover:text-skin-accent hover:decoration-skin-accent;
+  div {
+    @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t py-8 text-sm text-muted-foreground;
   }
 </style>

@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import desk from "@assets/art/desk-at-night.png";
+import Sparkles from "./Sparkles.astro";
+
+const steam = [0, 1, 2].map(
+  strand =>
+    "M" +
+    Array.from({ length: 27 }, (_, i) => {
+      const sway = Math.sin(i * 0.42 + strand) * 7 * (i / 26 + 0.3);
+      return `${(756 + strand * 17 + sway).toFixed(1)} ${(528 - i * 3.6).toFixed(1)}`;
+    }).join("L")
+);
+---
+
+<div class="frame">
+  <Image
+    src={desk}
+    alt="Illustration of a desk at night with a laptop, books, a lamp, a mug and a small telescope. A model plane hangs from the ceiling, a red model car stands on a shelf, and a glowing black hole fills the sky outside the window."
+    widths={[672, 1008, 1344]}
+    quality={70}
+    sizes="(min-width: 45rem) 672px, 100vw"
+    loading="eager"
+  />
+  <svg viewBox="0 0 1200 760" aria-hidden="true">
+    <Sparkles
+      at={[
+        [315, 286],
+        [421, 142],
+        [664, 115],
+        [683, 228],
+      ]}
+    />
+    <rect class="cursor" x="420" y="560" width="9" height="13"></rect>
+    {steam.map((d, index) => (
+      <path class="steam" d={d} style={`animation-delay: ${-index * 1.3}s`} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #120d2a;
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cursor {
+    fill: #fff0dc;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  .steam {
+    fill: none;
+    stroke: #fff0dc;
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.8;
+    animation: rise 4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    45% {
+      opacity: 0.9;
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg * {
+      animation: none !important;
+    }
+  }
+</style>
