@@ -396,7 +396,7 @@ The execution will be:
 ./myfile.sh "your commit message here"
 ```
 
-For more web dev content and resources, please join [my Twitter](https://twitter.com/abdadeel_) family by following [@abdadeel\_](https://twitter.com/abdadeel_).
+For more web dev content and resources, follow [@xsiail](https://x.com/xsiail) on Twitter.
 
 Let's end it here and if you want to learn more advance shell scripting, please comment for part II. I would love to hear your ideas on what you want to implement through shell scripting and make your terminal life easier 😁.
 

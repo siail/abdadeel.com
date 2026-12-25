@@ -129,4 +129,4 @@ This was a brief introduction to the Elixir. In the future, I'll be releasing a 
 
 Discord is one of the early adopters of `Elixir` and today, elixir is paying back by handling billions of messages and calls per day on the platform.
 
-For more web-development content, please follow me on [twitter](https://twitter.com/abdadeel_) [@abdadeel\_](https://twitter.com/abdadeel_) . See you there !
+For more web-development content, please follow [@xsiail](https://x.com/xsiail) on Twitter. See you there!

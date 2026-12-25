@@ -125,4 +125,4 @@ https://bit.ly/3nlrS2q
 ```
 
 At this point, you're ready to take charge of handling automated shell scripts in your team workflow.
-For more web dev content and resources, please join [my Twitter](https://twitter.com/abdadeel_) family by following [@abdadeel\_](https://twitter.com/abdadeel_).
+For more web dev content and resources, follow [@xsiail](https://x.com/xsiail) on Twitter.

@@ -330,6 +330,6 @@ If you want to test it, here is the live demo👇
 
 https://django-firebase.vercel.app
 
-If you like what you just read, why not throw a follow on [Twitter abdadeel\_](https://twitter.com/abdadeel_)
+If you like what you just read, why not follow [@xsiail](https://x.com/xsiail) on Twitter?
 
 Thanks 👋

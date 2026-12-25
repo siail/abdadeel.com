@@ -35,7 +35,7 @@ export const SOCIALS: SocialObjects = [
   },
   {
     name: "Twitter",
-    href: "https://twitter.com/abdadeel_",
+    href: "https://x.com/xsiail",
     linkTitle: `${SITE.title} on Twitter`,
     active: true,
   },

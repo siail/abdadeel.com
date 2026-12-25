@@ -161,7 +161,7 @@ def create_comment_notification(sender, instance: Comment, created, **kwargs):
 
 This approach is not just limited to sending notifications, you can extend it to complex features like real-time chats, likes, etc. You get the point. This offloads handling real-time connections to PubNub. In my opinion, the cost is pretty comparable as well. If you handle all of this yourself, your team has to code all the real-time connections stack which takes both time and resources. On top of that, now your team has to take care of testing, maintaining, and scaling another infrastructure which is going to take even more resources as well. But this post should give you a good idea of which route you want to go.
 
-If you like what you just read, don't forget to follow me on **[Twitter 🐤](https://twitter.com/abdadeel_)**, **[LinkedIn](https://linkedin.com/)** and [Youtube](https://www.youtube.com/channel/UCPlrsCIGFBFduFgf_jm6zuQ). I share articles along with working examples and embeds so you can have a better reading/learning experience.
+If you like what you just read, don't forget to follow me on **[Twitter 🐤](https://x.com/xsiail)**, **[LinkedIn](https://linkedin.com/)** and [Youtube](https://www.youtube.com/channel/UCPlrsCIGFBFduFgf_jm6zuQ). I share articles along with working examples and embeds so you can have a better reading/learning experience.
 Here is the app link if you want to play with it.
 
 👉 https://django-pubnub.vercel.app
